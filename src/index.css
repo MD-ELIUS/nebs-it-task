@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+.sidebar-link {
+  @apply flex items-center gap-4 w-[209px] h-[44px]
+  px-4 py-3 rounded-[6px]
+  text-[#232948]
+  border-r border-transparent
+  transition;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  @apply bg-[#F5F6FA] border-r-[#FF3E01];
+}
+
+
+.sidebar-icon {
+  @apply text-[#8C92AF];
+}
