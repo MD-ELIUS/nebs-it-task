@@ -1,38 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Outlet } from 'react-router';
-import logo from "../assets/logo.png"
+import logo from "../assets/logo.png";
 import {
-    FaTachometerAlt,
-    FaUsers,
-    FaMoneyCheckAlt,
-    FaFileInvoice,
-    FaCalendarCheck,
-    FaInbox,
-    FaBriefcase,
-    FaFolderOpen,
-    FaBullhorn,
-    FaHistory,
-    FaSignOutAlt,
-    FaUser,
     FaBell,
-    FaChevronDown,
-
 } from 'react-icons/fa';
-import { RxCube, RxDashboard, RxExit } from 'react-icons/rx';
+import {
+    RxDashboard,
+    RxCube
+} from 'react-icons/rx';
 import { LuUsers } from 'react-icons/lu';
-import { GoDatabase, GoGitBranch } from 'react-icons/go';
+import { GoGitBranch, GoDatabase } from 'react-icons/go';
 import { PiUsers } from 'react-icons/pi';
 import { MdOutlinePending } from 'react-icons/md';
 import { IoClipboardOutline, IoDocumentTextOutline } from 'react-icons/io5';
 import { TbHistory, TbLogout2 } from 'react-icons/tb';
-import { CiLogout } from 'react-icons/ci';
 import { CgProfile } from 'react-icons/cg';
-import { IoIosArrowDown } from 'react-icons/io';
-
+import { IoIosArrowDown, IoMdNotificationsOutline } from 'react-icons/io';
+import { HiMenuAlt2 } from 'react-icons/hi';
 
 const DashboardLayout = () => {
     const [openEmployee, setOpenEmployee] = useState(false);
     const [openCareer, setOpenCareer] = useState(false);
+    const [sidebarOpen, setSidebarOpen] = useState(false);
     const [greeting, setGreeting] = useState('');
     const [dateStr, setDateStr] = useState('');
 
@@ -49,9 +38,25 @@ const DashboardLayout = () => {
     }, []);
 
     return (
-        <div className="flex h-screen bg-gray-100 font-['Inter'] max-w-[1600px] mx-auto">
+        <div className="flex h-screen font-['Inter'] bg-[#F5F6FA]">
+
+            {/* ===== Mobile Overlay ===== */}
+            {sidebarOpen && (
+                <div
+                    onClick={() => setSidebarOpen(false)}
+                    className="fixed inset-0 bg-black/40 z-30 lg:hidden"
+                />
+            )}
+
             {/* ===== Sidebar ===== */}
-            <aside className="w-64 bg-white fixed h-full border-r border-gray-200 shadow-sm flex flex-col">
+            <aside
+                className={`
+                w-64 bg-white fixed h-full border-r border-gray-200 shadow-sm flex flex-col z-40
+                transform transition-transform duration-300
+                ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+                lg:translate-x-0
+            `}
+            >
                 {/* Logo */}
                 <div className="h-16 flex items-center px-4">
                     <img
@@ -61,12 +66,10 @@ const DashboardLayout = () => {
                     />
                 </div>
 
-                {/* Nav Links */}
+                {/* Nav */}
                 <nav className="p-4 space-y-1 overflow-y-auto h-[calc(100%-64px)]">
-                    <NavLink
-                        to="/dashboard"
-                        className="sidebar-link flex items-center"
-                    >
+
+                    <NavLink to="/dashboard" className="sidebar-link flex items-center">
                         <RxDashboard className="sidebar-icon" />
                         Dashboard
                     </NavLink>
@@ -81,69 +84,34 @@ const DashboardLayout = () => {
                                 <LuUsers className="sidebar-icon" />
                                 Employee
                             </span>
-                            <IoIosArrowDown
-                                className={`transition ${openEmployee && 'rotate-180'} sidebar-icon`}
-                            />
+                            <IoIosArrowDown className={`transition ${openEmployee && 'rotate-180'} sidebar-icon`} />
                         </button>
-                {openEmployee && (
-    <div className="w-[209px] bg-[#F5F6FA] rounded-[6px] px-4 py-3 mt-1">
-        <div className="pl-[36px] space-y-3">
-            <NavLink
-                to="/dashboard/employee-database"
-                className={({ isActive }) =>
-                    `block text-sm transition ${
-                        isActive
-                            ? 'text-black font-medium'
-                            : 'text-[#5A5F7D] hover:text-black'
-                    }`
-                }
-            >
-                Employee Database
-            </NavLink>
 
-            <NavLink
-                to="/dashboard/add-employee"
-                className={({ isActive }) =>
-                    `block text-sm transition ${
-                        isActive
-                            ? 'text-black font-medium'
-                            : 'text-[#5A5F7D] hover:text-black'
-                    }`
-                }
-            >
-                Add New Employee
-            </NavLink>
-
-            <NavLink
-                to="/dashboard/performance-report"
-                className={({ isActive }) =>
-                    `block text-sm transition ${
-                        isActive
-                            ? 'text-black font-medium'
-                            : 'text-[#5A5F7D] hover:text-black'
-                    }`
-                }
-            >
-                Performance Report
-            </NavLink>
-
-            <NavLink
-                to="/dashboard/performance-history"
-                className={({ isActive }) =>
-                    `block text-sm transition ${
-                        isActive
-                            ? 'text-black font-medium'
-                            : 'text-[#5A5F7D] hover:text-black'
-                    }`
-                }
-            >
-                Performance History
-            </NavLink>
-        </div>
-    </div>
-)}
-
-
+                        {openEmployee && (
+                            <div className="w-[209px] bg-[#F5F6FA] rounded-[6px] px-4 py-3 mt-1">
+                                <div className="pl-[36px] space-y-3">
+                                    {[
+                                        ['employee-database', 'Employee Database'],
+                                        ['add-employee', 'Add New Employee'],
+                                        ['performance-report', 'Performance Report'],
+                                        ['performance-history', 'Performance History'],
+                                    ].map(([path, label]) => (
+                                        <NavLink
+                                            key={path}
+                                            to={`/${path}`}
+                                            className={({ isActive }) =>
+                                                `block text-sm transition ${isActive
+                                                    ? 'text-black font-medium'
+                                                    : 'text-[#5A5F7D] hover:text-black'
+                                                }`
+                                            }
+                                        >
+                                            {label}
+                                        </NavLink>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
 
                     <NavLink className="sidebar-link flex items-center" to="/dashboard/payroll">
@@ -166,35 +134,12 @@ const DashboardLayout = () => {
                         Request Center
                     </NavLink>
 
-                    {/* Career Database */}
-                    <div>
-                        <button
-                            onClick={() => setOpenCareer(!openCareer)}
-                            className="sidebar-link flex justify-between items-center w-full"
-                        >
-                            <span className="flex items-center gap-4">
-                                <GoDatabase className="sidebar-icon" />
-                                Career Database
-                            </span>
-                            <IoIosArrowDown
-                                className={`transition ${openCareer && 'rotate-180'} sidebar-icon`}
-                            />
-                        </button>
-
-                        {openCareer && (
-                            <div className="ml-12 mt-2 space-y-2 text-sm text-[#232948]">
-                                <NavLink to="/dashboard/job-posts">Job Posts</NavLink>
-                                <NavLink to="/dashboard/applicants">Applicants</NavLink>
-                            </div>
-                        )}
-                    </div>
-
                     <NavLink className="sidebar-link flex items-center" to="/dashboard/document-manager">
                         <IoDocumentTextOutline className="sidebar-icon" />
                         Document Manager
                     </NavLink>
 
-                    <NavLink className="sidebar-link flex items-center" to="/dashboard/notice-board">
+                    <NavLink className="sidebar-link flex items-center" to="/notice-board">
                         <IoClipboardOutline className="sidebar-icon" />
                         Notice Board
                     </NavLink>
@@ -217,51 +162,62 @@ const DashboardLayout = () => {
             </aside>
 
             {/* ===== Main Content ===== */}
-            <div className="flex-1 ml-64 flex flex-col">
+            <div className="flex-1 flex flex-col lg:ml-64 min-w-0">
+
                 {/* Navbar */}
-                <header className="h-16 bg-[#FFFFFF] px-6 flex items-center justify-between sticky top-0 z-10">
+                <header className="h-16 bg-white px-4 lg:px-6 flex items-center justify-between sticky top-0 z-20 shadow-sm">
+
                     {/* Left */}
-                    <div>
-                        <p className="text-[16px] font-medium text-[#232948] leading-6">
-                            {greeting} Asif
-                        </p>
-                        <p className="text-[14px] font-normal text-[#232948] leading-[22px]">
-                            {dateStr}
-                        </p>
+                    <div className="flex items-center gap-3 min-w-0">
+                        <button
+                            onClick={() => setSidebarOpen(true)}
+                            className="lg:hidden text-2xl text-[#232948]"
+                        >
+                            <HiMenuAlt2 />
+                        </button>
+
+                        <div className="min-w-0">
+                            <p className="text-[16px] font-medium text-[#232948] truncate">
+                                {greeting} Asif
+                            </p>
+                            <p className="text-[14px] text-[#232948] truncate">
+                                {dateStr}
+                            </p>
+                        </div>
                     </div>
 
                     {/* Right */}
-                    <div className="flex items-center gap-6">
-                        {/* Notification */}
+                    <div className="flex items-center gap-6 flex-shrink-0">
                         <div className="relative">
-                            <FaBell className="w-6 h-6 text-[#8C92AF]" />
-                            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1">
+                            <IoMdNotificationsOutline className="w-6 h-6 text-[#8C92AF]" />
+                            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] rounded-full px-1">
                                 3
                             </span>
                         </div>
 
-                        {/* User Info */}
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 flex-shrink-0">
                             <div className="text-right">
-                                <p className="text-[16px] font-medium text-[#232948] leading-6">
+                                <p className="text-[16px] font-medium text-[#232948]">
                                     Asif Rahman
                                 </p>
-                                <p className="text-[14px] font-normal text-[#232948] leading-[22px]">
+                                <p className="text-[14px] text-[#232948]">
                                     HR Manager
                                 </p>
                             </div>
                             <img
                                 src="https://i.pravatar.cc/40"
                                 alt="profile"
-                                className="w-10 h-10 rounded-full"
+                                className="w-10 h-10 rounded-full flex-shrink-0"
                             />
                         </div>
                     </div>
                 </header>
 
-                {/* Scrollable Outlet */}
-                <main className="flex-1 overflow-y-auto p-6">
-                    <Outlet />
+                {/* Outlet */}
+                <main className="flex-1 flex flex-col overflow-hidden">
+                    <div className="flex-1 p-4 lg:p-6 overflow-y-auto min-w-0">
+                        <Outlet />
+                    </div>
                 </main>
             </div>
         </div>
